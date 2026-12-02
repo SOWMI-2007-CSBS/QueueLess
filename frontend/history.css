@@ -1,0 +1,160 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #0b1020, #171331, #211442);
+    margin: 0;
+    padding: 0;
+    color: white;
+}
+
+.container {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+h1 {
+    color: #c4a5ff;
+    font-size: 42px;
+}
+
+h2, h3 {
+    color: #e5dcff;
+}
+
+p {
+    color: #b9b2d0;
+}
+
+.navbar {
+    background: #100d24;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #49336e;
+}
+
+.navbar h2 {
+    color: #c4a5ff;
+    margin: 0;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #e5dcff;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: #b77aff;
+}
+
+table {
+    width: 90%;
+    margin: 25px auto;
+    border-collapse: collapse;
+    background: #231d41;
+    color: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 14px;
+    border: 1px solid #59418b;
+}
+
+th {
+    background: #493078;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #2c244b;
+}
+
+/* CUSTOMER HISTORY - MOBILE RESPONSIVE */
+
+@media screen and (max-width: 768px) {
+
+    .container {
+        padding: 25px 12px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    h2, h3 {
+        font-size: 20px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        justify-content: center;
+        gap: 15px;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    table {
+        width: 100%;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    th, td {
+        padding: 11px;
+        font-size: 13px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .container {
+        padding: 20px 8px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    h2, h3 {
+        font-size: 18px;
+    }
+
+    .nav-links {
+        gap: 9px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 9px;
+    }
+}

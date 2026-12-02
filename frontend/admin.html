@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QueueLess - Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>QueueLess</h2>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="admin.html">Admin Dashboard</a>
+            <a href="track.html">Track My Token</a>
+            <a href="history.html">Customer History</a>
+        </div>
+    </nav>
+
+    <main class="dashboard">
+
+        <header class="dashboard-header">
+            <h1>Admin Dashboard</h1>
+            <p class="live-indicator">
+    <span class="live-dot"></span>
+    LIVE QUEUE MANAGEMENT
+</p>
+        </header>
+
+        <section class="summary-container">
+
+            <div class="summary total-card">
+                <h3>Total Customers</h3>
+                <h1 id="totalCount">0</h1>
+                <p>Registered customers</p>
+            </div>
+
+            <div class="summary waiting-card">
+                <h3>Waiting Customers</h3>
+                <h1 id="waitingCount">0</h1>
+                <p>Customers in queue</p>
+            </div>
+
+            <div class="summary serving-card">
+                <h3>Currently Serving</h3>
+                <h1 id="servingCount">0</h1>
+                <p>Being attended now</p>
+            </div>
+
+            <div class="summary completed-card">
+                <h3>Completed Customers</h3>
+                <h1 id="completedCount">0</h1>
+                <p>Service completed</p>
+            </div>
+
+        </section>
+
+        <section class="action-buttons">
+            <button onclick="loadQueue()">Refresh Queue</button>
+
+            <button onclick="callNextCustomer()" class="call-btn">
+                Call Next Customer
+            </button>
+
+            <button onclick="resetQueue()" class="reset-btn">
+                Reset Queue
+            </button>
+
+            <button onclick="window.location.href='history.html'">
+                View Customer History
+            </button>
+        </section>
+
+        <section class="serving-section">
+            <div id="currentServing"></div>
+            <div class="progress-section">
+    <h3>Queue Progress</h3>
+
+    <div class="progress-bar">
+        <div id="progressFill"></div>
+    </div>
+
+    <p id="progressText">0% Completed</p>
+</div>
+        </section>
+
+        <section class="queue-section">
+            <h2>Customer Queue</h2>
+            <input
+    type="text"
+    id="queueSearch"
+    placeholder="Search by customer name or token..."
+    oninput="searchQueue()"
+>
+            <p>Monitor customer tokens and their current status.</p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Token</th>
+                            <th>Customer Name</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="queueTable">
+                        <tr>
+                            <td colspan="3">Loading queue...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <p id="message"></p>
+
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>

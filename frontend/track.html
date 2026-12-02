@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QueueLess - Live Tracking</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="track.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <h2>QueueLess</h2>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="admin.html">Admin Dashboard</a>
+            <a href="track.html">Track My Token</a>
+            <a href="history.html">Customer History</a>
+        </div>
+    </nav>
+
+    <!-- Customer Tracking -->
+    <div class="container">
+
+        <h1>QueueLess</h1>
+        <h2>Customer Live Tracking</h2>
+        <p>Track your queue status in real time</p>
+
+        <div class="card">
+
+            <input
+                type="number"
+                id="tokenNumber"
+                placeholder="Enter your token number"
+                min="1"
+            >
+
+            <button onclick="trackToken()">
+                Track My Token
+            </button>
+
+            <div id="result"></div>
+
+        </div>
+    </div>
+
+    <script src="track.js"></script>
+
+</body>
+</html>

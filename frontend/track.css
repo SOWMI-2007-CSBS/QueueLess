@@ -1,0 +1,113 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #0b1020, #171331, #211442);
+    margin: 0;
+    padding: 0;
+    color: white;
+}
+
+.container {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+h1 {
+    color: #c4a5ff;
+    font-size: 42px;
+}
+
+h2 {
+    color: #e5dcff;
+}
+
+p {
+    color: #b9b2d0;
+}
+
+.card {
+    background: #231d41;
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 30px;
+    border: 1px solid #59418b;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+}
+
+input {
+    width: 90%;
+    padding: 14px;
+    margin: 15px 0;
+    border: 1px solid #65518f;
+    border-radius: 9px;
+    background: #17132c;
+    color: white;
+    font-size: 16px;
+}
+
+button {
+    background: linear-gradient(90deg, #7044d8, #a855f7);
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+#result {
+    margin-top: 25px;
+    color: #e5dcff;
+}
+
+.tracking-card {
+    background: #292044;
+    color: #e5dcff;
+    padding: 20px;
+    border: 1px solid #7954b8;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.tracking-card h1 {
+    font-size: 45px;
+}
+
+.navbar {
+    background: #100d24;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #49336e;
+}
+
+.navbar h2 {
+    color: #c4a5ff;
+    margin: 0;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #e5dcff;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: #b77aff;
+}

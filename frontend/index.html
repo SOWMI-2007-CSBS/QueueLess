@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QueueLess - Smart Queue System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>QueueLess</h2>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="admin.html">Admin Dashboard</a>
+            <a href="track.html">Track My Token</a>
+            <a href="history.html">Customer History</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>QueueLess</h1>
+        <p>Smart Queue Management System</p>
+
+        <div class="card">
+            <h2>Get Your Token</h2>
+
+            <input
+                type="text"
+                id="customerName"
+                placeholder="Enter your name"
+            >
+
+            <button type="button" onclick="generateToken()">
+                Generate Token
+            </button>
+
+            <div id="result"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
