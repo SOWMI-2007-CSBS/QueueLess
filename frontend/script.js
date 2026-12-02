@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://localhost:5000";
+const API_BASE_URL = "https://queueless-backend-hrdn.onrender.com";
 async function generateToken() {
 
     const name = document.getElementById("customerName").value.trim();
