@@ -1,3 +1,4 @@
+const API_BASE_URL = "http://localhost:5000";
 let allQueueCustomers = [];
 async function loadQueue() {
     const table = document.getElementById("queueTable");
@@ -8,7 +9,7 @@ async function loadQueue() {
     const message = document.getElementById("message");
 
     try {
-        const response = await fetch("http://127.0.0.1:5000/queue");
+        const response = await fetch(`${API_BASE_URL}/queue`);
 
         if (!response.ok) {
             throw new Error("Queue loading failed");
@@ -26,7 +27,7 @@ async function loadQueue() {
         );
 
         const historyResponse = await fetch(
-            "http://127.0.0.1:5000/history"
+            	`${API_BASE_URL}/history`
         );
 
         if (!historyResponse.ok) {
@@ -100,7 +101,7 @@ async function callNextCustomer() {
 
     try {
         const response = await fetch(
-            "http://127.0.0.1:5000/call-next",
+           `${API_BASE_URL}/call-next`
             { method: "POST" }
         );
 
@@ -142,7 +143,7 @@ async function resetQueue() {
 
     try {
         const response = await fetch(
-            "http://127.0.0.1:5000/reset-queue",
+           `${API_BASE_URL}/reset-queue`
             { method: "POST" }
         );
 

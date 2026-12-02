@@ -1,10 +1,10 @@
-
+const API_BASE_URL = "http://localhost:5000";
 async function loadHistory() {
     const table = document.getElementById("historyTable");
 
     try {
         const response = await fetch(
-            "http://127.0.0.1:5000/history"
+            `${API_BASE_URL}/history`
         );
 
         const history = await response.json();

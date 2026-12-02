@@ -1,4 +1,4 @@
-
+const API_BASE_URL = "http://localhost:5000";
 let trackingInterval = null;
 let previousStatus = null;
 let currentToken = null;
@@ -8,7 +8,7 @@ async function updateTracking(token) {
 
     try {
         const response = await fetch(
-            `http://127.0.0.1:5000/track/${token}`
+            `${API_BASE_URL}/track/${token}`
         );
 
         const data = await response.json();
