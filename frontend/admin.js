@@ -101,7 +101,7 @@ async function callNextCustomer() {
 
     try {
         const response = await fetch(
-           `${API_BASE_URL}/call-next`
+           `${API_BASE_URL}/call-next`,
             { method: "POST" }
         );
 
@@ -143,7 +143,7 @@ async function resetQueue() {
 
     try {
         const response = await fetch(
-           `${API_BASE_URL}/reset-queue`
+           `${API_BASE_URL}/reset-queue`,
             { method: "POST" }
         );
 
