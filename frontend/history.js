@@ -3,9 +3,14 @@ async function loadHistory() {
     const table = document.getElementById("historyTable");
 
     try {
-        const response = await fetch(
-            `${API_BASE_URL}/history`
-        );
+       const response = await fetch(
+    `${API_BASE_URL}/history`,
+    {
+        headers: {
+            "Authorization": `Bearer ${sessionStorage.getItem("adminToken")}`
+        }
+    }
+);
 
         const history = await response.json();
 

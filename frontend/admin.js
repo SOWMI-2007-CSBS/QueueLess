@@ -1,5 +1,11 @@
 const API_BASE_URL = "https://queueless-backend-hrdn.onrender.com";
 let allQueueCustomers = [];
+
+function getAdminHeaders() {
+    return {
+        "Authorization": `Bearer ${sessionStorage.getItem("adminToken")}`
+    };
+}
 async function loadQueue() {
     const table = document.getElementById("queueTable");
     const total = document.getElementById("totalCount");
@@ -9,7 +15,9 @@ async function loadQueue() {
     const message = document.getElementById("message");
 
     try {
-        const response = await fetch(`${API_BASE_URL}/queue`);
+        const response = await fetch(`${API_BASE_URL}/queue`, {
+    headers: getAdminHeaders()
+});
 
         if (!response.ok) {
             throw new Error("Queue loading failed");
@@ -27,8 +35,11 @@ async function loadQueue() {
         );
 
         const historyResponse = await fetch(
-            	`${API_BASE_URL}/history`
-        );
+    `${API_BASE_URL}/history`,
+    {
+        headers: getAdminHeaders()
+    }
+);
 
         if (!historyResponse.ok) {
             throw new Error("History loading failed");
@@ -101,9 +112,12 @@ async function callNextCustomer() {
 
     try {
         const response = await fetch(
-           `${API_BASE_URL}/call-next`,
-            { method: "POST" }
-        );
+    `${API_BASE_URL}/call-next`,
+    {
+        method: "POST",
+        headers: getAdminHeaders()
+    }
+);
 
         const data = await response.json();
 
@@ -142,10 +156,13 @@ async function resetQueue() {
     }
 
     try {
-        const response = await fetch(
-           `${API_BASE_URL}/reset-queue`,
-            { method: "POST" }
-        );
+       const response = await fetch(
+    `${API_BASE_URL}/reset-queue`,
+    {
+        method: "POST",
+        headers: getAdminHeaders()
+    }
+);
 
         const data = await response.json();
         
@@ -215,3 +232,7 @@ function searchQueue() {
 // Load queue when page opens
 loadQueue();
 setInterval(loadQueue, 5000);
+function logoutAdmin() {
+    sessionStorage.removeItem("adminToken");
+    window.location.href = "login.html";
+}

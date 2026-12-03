@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QueueLess - Admin Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0b1020, #211442);
+            color: white;
+        }
+
+        .login-card {
+            width: 90%;
+            max-width: 380px;
+            padding: 35px;
+            background: #171c32;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 30px #0005;
+        }
+
+        h1 {
+            color: #a78bfa;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 15px 0;
+            border: none;
+            border-radius: 7px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #7040d5;
+        }
+
+        #message {
+            color: #ff7777;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+        <h1>QueueLess</h1>
+        <h2>Admin Login</h2>
+        <p>Enter your admin password</p>
+
+        <form id="loginForm">
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter Admin Password"
+                required
+            >
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p id="message"></p>
+    </div>
+
+    <script>
+        const API_BASE_URL = "https://queueless-backend-hrdn.onrender.com";
+        document.getElementById("loginForm").addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+                const password =
+                    document.getElementById("password").value;
+
+                const message =
+                    document.getElementById("message");
+
+                try {
+                    const response = await fetch(
+                        `${API_BASE_URL}/admin-login`,
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify({ password })
+                        }
+                    );
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        message.innerText =
+                            data.error || "Login failed!";
+                        return;
+                    }
+
+                    sessionStorage.setItem(
+                        "adminToken",
+                        data.token
+                    );
+
+                    window.location.href = "admin.html";
+
+                } catch (error) {
+                    message.innerText =
+                        "Unable to connect to server!";
+                }
+            }
+        );
+    </script>
+
+</body>
+</html>

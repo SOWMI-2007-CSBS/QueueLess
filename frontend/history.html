@@ -47,6 +47,12 @@
         </div>
     </div>
 
-    <script src="history.js"></script>
+    <script src="history.js"></script><script>
+    if (!sessionStorage.getItem("adminToken")) {
+        window.location.href = "login.html";
+    }
+</script>
+
+<script src="history.js"></script>
 </body>
 </html>
